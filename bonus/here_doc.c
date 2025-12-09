@@ -6,7 +6,7 @@
 /*   By: ombilica <ombilica@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 06:45:15 by ombilica          #+#    #+#             */
-/*   Updated: 2025/12/01 20:53:32 by ombilica         ###   ########.fr       */
+/*   Updated: 2025/12/09 20:18:44 by ombilica         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	tmpfile_open(int mode, char *tmpfile)
 {
-	int fd;
+	int	fd;
 
 	fd = -1;
 	ft_strlcpy(tmpfile, "tmpfile.txt", 11);
@@ -39,7 +39,7 @@ int	tmpfile_open(int mode, char *tmpfile)
 	return (fd);
 }
 
-int	prepare_midnight_formula(d_pipex data)
+int	prepare_midnight_formula(t_pipex data)
 {
 	char	*line;
 	char	tmpfile[12];
@@ -51,7 +51,7 @@ int	prepare_midnight_formula(d_pipex data)
 		if (ft_strncmp(data.av[2], line, ft_strlen(data.av[2])) == 0)
 		{
 			free (line);
-			break;
+			break ;
 		}
 		if (write(data.fd[0], line, ft_strlen(line)) < 0)
 		{
@@ -67,10 +67,10 @@ int	prepare_midnight_formula(d_pipex data)
 	return (data.fd[1]);
 }
 
-int	here_doc(d_pipex data)
+int	here_doc(t_pipex data)
 {
 	data.fd[0] = prepare_midnight_formula(data);
 	if (data.fd[0] < 0)
 		return (-1);
-	return(data.fd[0]);
+	return (data.fd[0]);
 }

@@ -6,7 +6,7 @@
 /*   By: ombilica <ombilica@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 16:09:50 by ombilica          #+#    #+#             */
-/*   Updated: 2025/12/01 23:23:36 by ombilica         ###   ########.fr       */
+/*   Updated: 2025/12/09 20:18:20 by ombilica         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	heredoc_open_file(char *str, int input_or_output)
 	return (fd);
 }
 
-void	heredoc_child_proccess(char *av[], int *pipefd, char *envp[], int tmp_fd)
+void	heredoc_child_proccess(char *av[], int *pipefd,
+					char *envp[], int tmp_fd)
 {
 	char	**row_of_envp;
 
@@ -70,7 +71,7 @@ void	heredoc_second_proccess(char *av[], int *pipefd, char *envp[])
 	execute_command(av[4], envp, row_of_envp);
 }
 
-int	heredoc_wake_up_children(char *av[], d_pipex data, char *envp[],
+int	heredoc_wake_up_children(char *av[], t_pipex data, char *envp[],
 							int status1)
 {
 	pid_t	pid;
@@ -102,7 +103,7 @@ int	heredoc_wake_up_children(char *av[], d_pipex data, char *envp[],
 
 int	start_heredoc(int ac, char *av[], char *envp[])
 {
-	d_pipex	data;
+	t_pipex	data;
 	int		exit_code;
 
 	exit_code = 0;
@@ -113,7 +114,8 @@ int	start_heredoc(int ac, char *av[], char *envp[])
 	data.fd[0] = here_doc(data);
 	if (data.fd[0] < 0)
 		return (-1);
-	data.status1 = heredoc_wake_up_children(data.av, data, data.envp, data.status1);
+	data.status1 = heredoc_wake_up_children(data.av, data,
+			data.envp, data.status1);
 	if (WIFEXITED(data.status1))
 		exit_code = WEXITSTATUS(data.status1);
 	else if (WIFSIGNALED(data.status1))

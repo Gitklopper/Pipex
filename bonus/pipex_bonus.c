@@ -6,7 +6,7 @@
 /*   By: ombilica <ombilica@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/20 19:21:08 by ombilica          #+#    #+#             */
-/*   Updated: 2025/12/08 13:57:39 by ombilica         ###   ########.fr       */
+/*   Updated: 2025/12/09 21:12:02 by ombilica         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,15 +121,12 @@ int	main(int ac, char *av[], char *envp[])
 
 	status1 = 0;
 	exit_code = 0;
-	if (ac == 5)
-		status1 = wake_up_children(av, pipefd, envp, status1);
-	if (!(ft_strncmp(av[1], "here_doc", 2)) && ac == 6)
-		status1 = start_heredoc(ac, av, envp);
-/* 	if (ac > 5)
-		status1 = multiple_pipes(av, ac, envp, status1); */
-	else
+	if (ac < 5)
 		exit_handler(-1);
-
+	else if (ac == 5)
+		status1 = wake_up_children(av, pipefd, envp, status1);
+	else if (ft_strncmp(av[1], "here_doc", 9) == 0)
+		status1 = start_heredoc(ac, av, envp);
 	if (WIFEXITED(status1))
 		exit_code = WEXITSTATUS(status1);
 	else if (WIFSIGNALED(status1))
